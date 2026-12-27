@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-parchment: #F6F2EA;
+  --color-clay: #EBE4D6;
+  --color-forest-dark: #1A211B;
+  --color-ink-primary: #1E241E;
+  --color-ink-muted: #5A6158;
+  --color-accent-cedar: #8C4A32;
+  --color-accent-pahadi-blue: #3B5B78;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  :root {
+    --bg-parchment: #F6F2EA;
+    --bg-clay: #EBE4D6;
+    --bg-forest-dark: #1A211B;
+    --ink-primary: #1E241E;
+    --ink-muted: #5A6158;
+    --accent-cedar: #8C4A32;
+    --accent-pahadi-blue: #3B5B78;
+  }
+
+  html {
+    background-color: var(--bg-parchment);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    line-height: 1.75;
+  }
+}
+
+/* Global subtle lime-plaster / paper noise overlay */
+.lime-plaster-noise {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.font-editorial-serif {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+.font-tech-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}

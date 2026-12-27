@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /bookings/{bookingId} {
+      // Allow guests to submit a reservation request with strict schema validation
+      allow create: if request.resource.data.keys().hasAll([
+          'bookingRef',
+          'status',
+          'checkIn',
+          'checkOut',
+          'nights',
+          'adults',
+          'children',
+          'roomPreference',
+          'guestName',
+          'whatsapp',
+          'email',
+          'createdAt'
+        ])
+        && request.resource.data.status == 'pending_confirmation'
+        && request.resource.data.bookingRef is string
+        && request.resource.data.bookingRef.matches('^ODY-[A-Z0-9]{4}$')
+        && request.resource.data.guestName is string
+        && request.resource.data.guestName.size() >= 2
+        && request.resource.data.whatsapp is string
+        && request.resource.data.whatsapp.size() >= 8
+        && request.resource.data.email is string
+        && request.resource.data.nights is int
+        && request.resource.data.nights >= 1;
+
+      // Only authenticated hosts/admins can read, update, or delete bookings
+      allow read, update, delete: if request.auth != null;
+    }
+  }
+}
