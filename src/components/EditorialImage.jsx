@@ -7,7 +7,10 @@ export default function EditorialImage({
   eager = false,
   aspectRatio,
 }) {
-  const [src, setSrc] = useState(media.localSrc);
+  const resolvedLocalSrc = media.localSrc.startsWith('/')
+    ? `${import.meta.env.BASE_URL}${media.localSrc.slice(1)}`
+    : media.localSrc;
+  const [src, setSrc] = useState(resolvedLocalSrc);
 
   const handleError = () => {
     if (src !== media.fallbackSrc) {
