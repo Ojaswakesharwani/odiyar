@@ -76,6 +76,25 @@ function ReservationForm({ initialRoom, onClose }) {
         email: email.trim(),
         notes: notes.trim(),
       });
+      const waDetails = [
+        `Namaste @odiyarhouse! New Stay Request (${result.bookingRef})`,
+        `Space: ${roomPreference}`,
+        `Dates: ${checkIn} to ${checkOut} (${nights} ${nights === 1 ? 'night' : 'nights'})`,
+        `Guests: ${adults} Adults, ${children} Children`,
+        selectedAddOns.length ? `Add-ons: ${selectedAddOns.join(', ')}` : null,
+        `Name: ${guestName.trim()}`,
+        `WhatsApp: ${whatsapp.trim()}`,
+        notes.trim() ? `Notes: ${notes.trim()}` : null,
+      ]
+        .filter(Boolean)
+        .join('\n');
+
+      window.open(
+        `https://wa.me/919105706377?text=${encodeURIComponent(waDetails)}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
+
       setConfirmation({
         ...result,
         checkIn,
@@ -115,7 +134,7 @@ function ReservationForm({ initialRoom, onClose }) {
 
         <div className="mt-6 flex flex-wrap gap-3">
           <a
-            href={`https://wa.me/919999999999?text=${prefilledMsg}`}
+            href={`https://wa.me/919105706377?text=${prefilledMsg}`}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-[#1E241E] px-5 py-2.5 text-xs font-medium tracking-wider text-[#F6F2EA] uppercase hover:bg-[#3B5B78]"

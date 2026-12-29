@@ -60,8 +60,16 @@ export default function Footer() {
           <p className="font-tech-mono text-[#EBE4D6]/50">
             © {new Date().getFullYear()} Odiyar House and Farms • Pahadon Wala Ghar
           </p>
-          <p className="font-tech-mono text-[#EBE4D6]/50">
-            Stone • Salvaged Timber • Mud Plaster
+          <p className="font-tech-mono text-[#EBE4D6]/60">
+            Managed &amp; Curated by{' '}
+            <a
+              href="https://buddyinhills.com/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-[#F6F2EA] underline decoration-[#EBE4D6]/30 underline-offset-4 hover:decoration-[#F6F2EA]"
+            >
+              Buddy in Hills
+            </a>
           </p>
         </div>
       </div>
